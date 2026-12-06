@@ -43,10 +43,24 @@ Python (Pandas), Kaggle Notebooks, PostgreSQL, SQL, [Power BI / Tableau Public, 
 - [ ] 2-page business memo
 
 ## Key findings
-*To be added after the SQL analysis. Use 3 specific numbers, for example:*
-- [Claim rate overall: X%]
-- [Highest-risk group: ___, with a claim rate of Y%]
-- [Recommendation and estimated impact: ___]
+
+1. **Overall claim rate:** 26.7% of the 10,302 customers filed a claim.
+2. **Where customers live matters most:** urban customers claim about 5 times as often as rural ones (31.7% vs 6.5%). The average claim amount is almost identical in both areas (about 5,670), so the difference is in how often people claim, not how much.
+3. **Driving record:** the claim rate rises with traffic points in both areas. In urban areas it goes from 24.3% (0 points) to 48.6% (5+ points).
+4. **Past claims:** customers with past claims claim 40.5% of the time, against 17.8% for those without.
+5. **Highest-risk group:** urban customers with 5+ traffic points (claim rate 48.6%, 1,184 customers). Sports cars are the riskiest car type in both areas (42.7% urban, 8.3% rural).
+
+### Recommendation
+Review pricing and underwriting for **urban customers with 5+ traffic points** and for customers **with past claims**, since they claim far more often than average.
+
+### Estimated impact
+- The urban 5+ points group is about 11% of customers (1,184 of 10,302) but accounts for roughly 21% of all claims (about 575 of 2,746 claimants). *These two figures are my own calculation from the rounded results above.*
+- If targeted action reduced claims in this group by 10%, that would be about 57 fewer claims, or roughly 326,000 in claim costs at the average claim of about 5,670. *This is an illustration, not a forecast. It assumes the average claim amount stays the same, and the dataset doesn't state a currency.*
+
+### Cautions
+- These are patterns in the data, not proof of cause.
+- Some groups are small (under-25s: 88 customers; rural customers with 5+ points: 101), so those rates are less reliable.
+- Using age, location or education to set prices can raise fairness and legal concerns, so any pricing change would need careful review.
 
 ## Repository contents
 - `insurance_cleaning.ipynb`: data cleaning notebook
